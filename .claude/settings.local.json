@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:/Users/margrodrigues/OneDrive - Deloitte \\(O365D\\)/Agentic AI Challenge/smart-crochet-assistant\")",
+      "Skill(claude-api)"
+    ]
+  }
+}

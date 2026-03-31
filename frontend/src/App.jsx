@@ -1,0 +1,29 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HistoryProvider } from './context/HistoryContext';
+import Layout from './components/layout/Layout';
+import HomePage from './pages/HomePage';
+import ChatPage from './pages/ChatPage';
+import PatternLibraryPage from './pages/PatternLibraryPage';
+import PatternDetailPage from './pages/PatternDetailPage';
+import HistoryPage from './pages/HistoryPage';
+import ColorPalettesPage from './pages/ColorPalettesPage';
+
+export default function App() {
+  return (
+    <HistoryProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="chat" element={<ChatPage />} />
+            <Route path="library" element={<PatternLibraryPage />} />
+            <Route path="library/:id" element={<PatternDetailPage />} />
+            <Route path="history" element={<HistoryPage />} />
+            <Route path="palettes" element={<ColorPalettesPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </HistoryProvider>
+  );
+}

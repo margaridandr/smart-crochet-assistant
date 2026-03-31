@@ -1,0 +1,17 @@
+{
+  "buildCommand": "cd frontend && npm install && npx craco build",
+  "outputDirectory": "frontend/build",
+  "installCommand": "npm install",
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    { "source": "/generate-pattern", "destination": "/api/generate-pattern" },
+    { "source": "/adjust-pattern",   "destination": "/api/adjust-pattern"   },
+    { "source": "/config",           "destination": "/api/config"            },
+    { "source": "/health",           "destination": "/api/health"            },
+    { "source": "/(.*)",             "destination": "/index.html"            }
+  ]
+}

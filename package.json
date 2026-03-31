@@ -1,0 +1,17 @@
+{
+  "name": "smart-crochet-assistant",
+  "version": "1.0.0",
+  "description": "Smart Crochet Assistant – AI-powered crochet pattern generator",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.54.0"
+  }
+}
