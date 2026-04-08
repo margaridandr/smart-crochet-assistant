@@ -123,7 +123,11 @@ export default function ColorPalettesPage() {
 
               <button
                 className="palette-cta"
-                onClick={() => navigate('/chat')}
+                onClick={() => navigate('/chat', {
+                  state: {
+                    palettePrompt: `Using the "${palette.name}" colour palette (${palette.mood.toLowerCase()}), I'd like to make a `,
+                  },
+                })}
               >
                 <MessageSquare size={14} />
                 Use this palette

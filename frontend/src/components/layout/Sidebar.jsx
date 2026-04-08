@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Home, MessageSquare, BookOpen, Clock, Palette, Scissors, Menu, X } from 'lucide-react';
+import { Home, MessageSquare, BookOpen, Clock, Palette, Scissors, Menu, X, GraduationCap } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { to: '/',         label: 'Home',            icon: Home,         end: true },
-  { to: '/chat',     label: 'AI Assistant',    icon: MessageSquare },
-  { to: '/library',  label: 'Pattern Library', icon: BookOpen },
-  { to: '/history',  label: 'My History',      icon: Clock },
-  { to: '/palettes', label: 'Colour Palettes', icon: Palette },
+  { to: '/',          label: 'Home',            icon: Home,           end: true },
+  { to: '/chat',      label: 'AI Assistant',    icon: MessageSquare },
+  { to: '/library',   label: 'Pattern Library', icon: BookOpen },
+  { to: '/history',   label: 'My History',      icon: Clock },
+  { to: '/palettes',  label: 'Colour Palettes', icon: Palette },
+  { to: '/glossary',  label: 'Stitch Glossary', icon: GraduationCap },
 ];
 
 export default function Sidebar() {

@@ -5,13 +5,16 @@ function isPattern(content) {
   return /PATTERN:\s*.+/m.test(content) || /🔧\s+ADJUSTMENT/m.test(content);
 }
 
-export default function Message({ role, content, isStreaming, onAdjust }) {
+export default function Message({ role, content, isStreaming, onAdjust, onAddToLibrary, isInLibrary }) {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedback, setFeedback]         = useState('');
+  const [addedToLibrary, setAddedToLibrary] = useState(false);
 
   const isAssistant = role === 'assistant';
   const hasPattern  = isAssistant && isPattern(content);
   const showAdjust  = isAssistant && !isStreaming && hasPattern && onAdjust;
+  const alreadyInLibrary = isInLibrary ? isInLibrary(content) : false;
+  const showLibraryBtn = isAssistant && !isStreaming && hasPattern && onAddToLibrary;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -22,20 +25,41 @@ export default function Message({ role, content, isStreaming, onAdjust }) {
     setFeedbackOpen(false);
   };
 
+  const handleAddToLibrary = () => {
+    onAddToLibrary(content);
+    setAddedToLibrary(true);
+  };
+
   // Pattern response → rich PatternCard
   if (hasPattern || (isAssistant && isStreaming && content.length > 40 && isPattern(content))) {
     return (
       <div className="msg msg--pattern">
         <PatternCard content={content} isStreaming={isStreaming} />
 
-        {showAdjust && (
+        {(showAdjust || showLibraryBtn) && (
           <div className="adjust-area">
-            {!feedbackOpen ? (
-              <button className="adjust-toggle-btn" onClick={() => setFeedbackOpen(true)}>
-                ✏ Adjust this pattern
-              </button>
-            ) : (
-              <form className="adjust-form" onSubmit={handleSubmit}>
+            <div className="pattern-actions-row">
+              {/* Add to Library */}
+              {showLibraryBtn && (
+                alreadyInLibrary || addedToLibrary ? (
+                  <span className="in-library-badge">✓ In Library</span>
+                ) : (
+                  <button className="add-to-library-btn" onClick={handleAddToLibrary}>
+                    📚 Add to Pattern Library
+                  </button>
+                )
+              )}
+
+              {/* Adjust pattern */}
+              {showAdjust && !feedbackOpen && (
+                <button className="adjust-toggle-btn" onClick={() => setFeedbackOpen(true)}>
+                  ✏ Adjust this pattern
+                </button>
+              )}
+            </div>
+
+            {feedbackOpen && (
+              <form className="adjust-form" onSubmit={handleSubmit} style={{ marginTop: '8px' }}>
                 <input
                   className="adjust-input"
                   type="text"

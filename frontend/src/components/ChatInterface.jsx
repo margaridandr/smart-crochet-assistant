@@ -57,9 +57,9 @@ function LoadingSkeleton() {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function ChatInterface() {
+export default function ChatInterface({ initialPrompt = null }) {
   const initialMessages = [{ role: 'assistant', content: WELCOME }];
-  const { addToHistory } = useHistory();
+  const { addToHistory, addToLibrary, isInLibrary } = useHistory();
 
   const [messages, setMessages]     = useState(initialMessages);
   const [input, setInput]           = useState('');
@@ -74,6 +74,22 @@ export default function ChatInterface() {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, streaming]);
+
+  useEffect(() => {
+    if (initialPrompt) {
+      setInput(initialPrompt);
+      requestAnimationFrame(() => {
+        if (textareaRef.current) {
+          textareaRef.current.style.height = 'auto';
+          textareaRef.current.style.height =
+            Math.min(textareaRef.current.scrollHeight, 130) + 'px';
+          textareaRef.current.focus();
+          const len = textareaRef.current.value.length;
+          textareaRef.current.setSelectionRange(len, len);
+        }
+      });
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ─── Adjust pattern ────────────────────────────────────────────────────────
 
@@ -282,6 +298,8 @@ export default function ChatInterface() {
             content={msg.content}
             isStreaming={false}
             onAdjust={adjustPattern}
+            onAddToLibrary={addToLibrary}
+            isInLibrary={isInLibrary}
           />
         ))}
 

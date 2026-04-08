@@ -1,7 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, BookOpen } from 'lucide-react';
+import { Search, BookOpen, Trash2, X } from 'lucide-react';
 import { PATTERNS, DIFFICULTY_LABELS } from '../data/patterns';
+import { useHistory } from '../context/HistoryContext';
+import PatternCard from '../components/PatternCard';
 
 const DIFFICULTY_OPTIONS = ['all', 'beginner', 'intermediate', 'advanced'];
 const TYPE_OPTIONS = ['all', 'hat', 'blanket', 'toy', 'bag', 'scarf', 'accessories'];
@@ -10,7 +12,10 @@ export default function PatternLibraryPage() {
   const [search, setSearch]           = useState('');
   const [difficulty, setDifficulty]   = useState('all');
   const [type, setType]               = useState('all');
+  const [viewingPattern, setViewingPattern] = useState(null); // custom pattern content to view in modal
   const navigate = useNavigate();
+
+  const { libraryPatterns, removeFromLibrary } = useHistory();
 
   const filtered = useMemo(() => {
     return PATTERNS.filter(p => {
@@ -21,6 +26,14 @@ export default function PatternLibraryPage() {
       return true;
     });
   }, [search, difficulty, type]);
+
+  // Filter custom patterns by search only (they have no difficulty/type metadata)
+  const filteredCustom = useMemo(() => {
+    if (!search) return libraryPatterns;
+    return libraryPatterns.filter(p =>
+      p.title.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [search, libraryPatterns]);
 
   return (
     <div className="page">
@@ -64,12 +77,58 @@ export default function PatternLibraryPage() {
         </div>
       </div>
 
-      {/* Results count */}
+      {/* ── My AI Patterns section ─────────────────────────────────── */}
+      {filteredCustom.length > 0 && (
+        <div className="custom-patterns-section">
+          <div className="section-row" style={{ marginBottom: '14px' }}>
+            <h2 className="section-heading" style={{ marginBottom: 0 }}>
+              ✨ My AI Patterns
+            </h2>
+            <span className="results-count" style={{ marginBottom: 0 }}>
+              {filteredCustom.length} {filteredCustom.length === 1 ? 'pattern' : 'patterns'}
+            </span>
+          </div>
+          <div className="pattern-lib-grid" style={{ marginBottom: '32px' }}>
+            {filteredCustom.map(p => (
+              <div key={p.id} className="lib-card lib-card--purple custom-lib-card">
+                <div className="lib-card-header">
+                  <span className="lib-card-emoji">{p.emoji}</span>
+                  <span className="ai-generated-badge">AI Generated</span>
+                </div>
+                <h3 className="lib-card-title">{p.title}</h3>
+                <p className="lib-card-desc" style={{ fontSize: '0.78rem', color: 'var(--color-text-subtle)' }}>
+                  Saved {new Date(p.createdAt).toLocaleDateString('en-GB', {
+                    day: 'numeric', month: 'short', year: 'numeric',
+                  })}
+                </p>
+                <div className="custom-card-actions">
+                  <button
+                    className="lib-card-btn"
+                    style={{ flex: 1 }}
+                    onClick={() => setViewingPattern(p.content)}
+                  >
+                    <BookOpen size={14} />
+                    View Pattern
+                  </button>
+                  <button
+                    className="btn btn--ghost btn--sm remove-lib-btn"
+                    onClick={() => removeFromLibrary(p.id)}
+                    title="Remove from library"
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ── Curated library ────────────────────────────────────────── */}
       <p className="results-count">
         {filtered.length} {filtered.length === 1 ? 'pattern' : 'patterns'}
       </p>
 
-      {/* Pattern grid */}
       {filtered.length > 0 ? (
         <div className="pattern-lib-grid">
           {filtered.map(p => (
@@ -107,6 +166,27 @@ export default function PatternLibraryPage() {
           <button className="btn btn--outline" onClick={() => { setSearch(''); setDifficulty('all'); setType('all'); }}>
             Clear filters
           </button>
+        </div>
+      )}
+
+      {/* ── Pattern modal ───────────────────────────────────────────── */}
+      {viewingPattern && (
+        <div className="pattern-modal-overlay" onClick={() => setViewingPattern(null)}>
+          <div className="pattern-modal" onClick={e => e.stopPropagation()}>
+            <div className="pattern-modal-header">
+              <p className="pattern-modal-title">AI Generated Pattern</p>
+              <button
+                className="pattern-modal-close"
+                onClick={() => setViewingPattern(null)}
+                aria-label="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="pattern-modal-body">
+              <PatternCard content={viewingPattern} isStreaming={false} />
+            </div>
+          </div>
         </div>
       )}
     </div>

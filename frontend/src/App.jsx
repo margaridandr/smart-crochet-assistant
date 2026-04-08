@@ -8,6 +8,7 @@ import PatternLibraryPage from './pages/PatternLibraryPage';
 import PatternDetailPage from './pages/PatternDetailPage';
 import HistoryPage from './pages/HistoryPage';
 import ColorPalettesPage from './pages/ColorPalettesPage';
+import StitchGlossaryPage from './pages/StitchGlossaryPage';
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
             <Route path="library/:id" element={<PatternDetailPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="palettes" element={<ColorPalettesPage />} />
+            <Route path="glossary" element={<StitchGlossaryPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
