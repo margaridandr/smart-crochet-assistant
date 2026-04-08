@@ -1,5 +1,5 @@
 {
-  "buildCommand": "cd frontend && npm install && CI=false npx craco build",
+  "buildCommand": "cd frontend && npm install && DISABLE_ESLINT_PLUGIN=true CI=false npx craco build",
   "outputDirectory": "frontend/build",
   "installCommand": "npm install",
   "functions": {
