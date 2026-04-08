@@ -3,6 +3,7 @@ import {
   Package, Ruler, BookMarked, FileText, List, Scissors,
   Clock, Lightbulb, ChevronDown, ChevronUp, Wrench,
 } from 'lucide-react';
+import { cleanMarkdown } from '../utils/cleanMarkdown';
 
 // ─── Parser ──────────────────────────────────────────────────────────────────
 
@@ -21,9 +22,11 @@ const SECTION_DEFS = [
 const EMOJI_SET = new Set(SECTION_DEFS.map(s => s.emoji));
 const EMOJI_TO_DEF = Object.fromEntries(SECTION_DEFS.map(s => [s.emoji, s]));
 
-// Normalize text from the model: strip variation selectors so emoji match our constants
+// Normalize text from the model: strip variation selectors so emoji match our constants,
+// then strip any Markdown syntax the model may have used.
 function normalizeText(text) {
-  return text.split('\uFE0F').join('').split('\uFE0E').join('');
+  const noVariants = text.split('\uFE0F').join('').split('\uFE0E').join('');
+  return cleanMarkdown(noVariants);
 }
 
 function parsePattern(rawText) {

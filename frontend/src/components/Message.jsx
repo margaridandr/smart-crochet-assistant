@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import PatternCard from './PatternCard';
+import { cleanMarkdown } from '../utils/cleanMarkdown';
 
 function isPattern(content) {
   return /PATTERN:\s*.+/m.test(content) || /🔧\s+ADJUSTMENT/m.test(content);
@@ -101,12 +102,13 @@ export default function Message({ role, content, isStreaming, onAdjust, onAddToL
   }
 
   // Conversation bubble (user or plain assistant)
+  const displayContent = isAssistant ? cleanMarkdown(content) : content;
   return (
     <div className={`msg msg--${role}`}>
       <div className="msg-avatar">{role === 'user' ? '👤' : '🧶'}</div>
       <div className="msg-bubble">
         <div className="msg-text">
-          {content.split('\n').map((line, i, arr) => (
+          {displayContent.split('\n').map((line, i, arr) => (
             <React.Fragment key={i}>
               {line}
               {i < arr.length - 1 && <br />}
