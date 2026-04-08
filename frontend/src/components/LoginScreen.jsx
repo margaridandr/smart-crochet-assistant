@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const CORRECT_PASSWORD = 'deloittePT';
+const CORRECT_PASSWORD = process.env.REACT_APP_SECRET_PASSWORD;
 
 export default function LoginScreen({ onSuccess }) {
   const [password, setPassword] = useState('');
